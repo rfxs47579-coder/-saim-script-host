@@ -2,33 +2,26 @@
 
 Telegram bot for accepting and managing Python (.py), JavaScript (.js), and ZIP project uploads.
 
-## Included in this first version
-- Telegram user onboarding
-- `.py`, `.js`, `.zip` uploads
-- 20 MB upload cap
-- Basic ZIP path/symlink/file-count/expanded-size checks
-- SQLite project and user records
-- Admin approval/rejection
-- Project list and basic statistics
+## Deploy on EthioDeploy
 
-## Important limitation
-This version stores and reviews project files. It DOES NOT execute uploaded scripts.
-Do not add direct `exec`, `eval`, `subprocess`, or shell execution of user uploads to the bot process.
-A public hosting service needs a separately isolated sandbox runner with CPU, RAM, disk,
-network, time, and process limits, plus abuse monitoring. Free providers may sleep or
-delete ephemeral storage; 24/7 uptime and persistent storage are not guaranteed.
+Set these Environment Variables:
+- `BOT_TOKEN`: Telegram bot token from BotFather
+- `ADMIN_IDS`: numeric Telegram user ID (comma-separated for multiple admins)
+- Optional `DATA_DIR`: persistent storage directory
 
-## Setup
-1. Create a Telegram bot with BotFather and copy its token.
-2. Find your numeric Telegram user ID and use it as the admin ID.
-3. Install Python 3.10+.
-4. Install dependencies: `pip install -r requirements.txt`
-5. Set environment variables:
-   - `BOT_TOKEN` = your bot token
-   - `ADMIN_IDS` = your numeric Telegram ID (multiple IDs comma-separated)
-   - Optional `DATA_DIR` = persistent data directory
-6. Run: `python main.py`
+Start command: `python main.py`
 
-Never share your bot token or commit it to a public GitHub repository.
-For hosting, choose a provider that supports persistent storage and long-running polling,
-or use webhooks with a public HTTPS endpoint.
+The app starts a small HTTP health server on `0.0.0.0:$PORT` and runs Telegram polling alongside it. Health endpoints: `/` and `/health`.
+
+## Features
+- User onboarding and help
+- .py, .js, .zip uploads (20 MB maximum)
+- ZIP path traversal, symlink, file-count and expanded-size checks
+- SQLite user/project records
+- Admin approve/reject callbacks
+- User project list and admin statistics
+
+## Important safety limitation
+This version stores and reviews uploaded files. It **does not execute uploaded scripts**. Do not add direct `exec`, `eval`, `subprocess`, or shell execution of user uploads to the Telegram bot process. A public hosting service needs a separately isolated sandbox runner with strict CPU, RAM, disk, network, time, and process limits, plus abuse monitoring.
+
+Never share your bot token or commit it to a public GitHub repository. Use persistent storage if the provider offers it; otherwise local SQLite and uploaded files may be lost on redeploy/restart.
